@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ML / DL / AI — Complete Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg:      #080b12;
+  --surface: #0d1120;
+  --card:    #111827;
+  --border:  #1e2a42;
+  --border2: #2a3a58;
+  --text:    #dde4f5;
+  --text2:   #8a9abf;
+  --text3:   #4a5a80;
+  --p0:      #f97316;
+  --p1:      #38bdf8;
+  --p2:      #34d399;
+  --p3:      #a78bfa;
+  --p0d:     rgba(249,115,22,0.1);
+  --p1d:     rgba(56,189,248,0.1);
+  --p2d:     rgba(52,211,153,0.1);
+  --p3d:     rgba(167,139,250,0.1);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  min-height: 100vh;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(56,189,248,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56,189,248,0.025) 1px, transparent 1px);
+  background-size: 44px 44px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 64px 28px 120px;
+  position: relative;
+  z-index: 1;
+}
+
+/* HEADER */
+.header {
+  text-align: center;
+  margin-bottom: 72px;
+  animation: up 0.7s ease both;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Fira Code', monospace;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--p1);
+  margin-bottom: 22px;
+}
+.eyebrow::before, .eyebrow::after {
+  content: '';
+  width: 32px;
+  height: 1px;
+  background: var(--p1);
+  opacity: 0.5;
+}
+
+h1 {
+  font-size: clamp(44px, 8vw, 82px);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  margin-bottom: 18px;
+}
+h1 .w1 { color: var(--text); display: block; }
+h1 .w2 {
+  display: block;
+  background: linear-gradient(135deg, var(--p1) 0%, var(--p3) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: var(--text2);
+  letter-spacing: 0.03em;
+  line-height: 1.8;
+}
+
+/* NAV */
+.nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 56px;
+  animation: up 0.7s 0.15s ease both;
+}
+
+.nav-btn {
+  font-family: 'Fira Code', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 8px 18px;
+  border-radius: 3px;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  color: var(--text2);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.nav-btn:hover { border-color: var(--text2); color: var(--text); }
+.nb0 { border-color: var(--p0) !important; color: var(--p0) !important; }
+.nb0:hover { background: var(--p0) !important; color: #fff !important; }
+.nb1 { border-color: var(--p1) !important; color: var(--p1) !important; }
+.nb1:hover { background: var(--p1) !important; color: #000 !important; }
+.nb2 { border-color: var(--p2) !important; color: var(--p2) !important; }
+.nb2:hover { background: var(--p2) !important; color: #000 !important; }
+.nb3 { border-color: var(--p3) !important; color: var(--p3) !important; }
+.nb3:hover { background: var(--p3) !important; color: #fff !important; }
+
+/* PHASE */
+.phase { margin-bottom: 72px; }
+
+.phase-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 28px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.phase-badge {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 3px;
+  border: 1px solid;
+  white-space: nowrap;
+}
+.ph0 .phase-badge { color: var(--p0); border-color: var(--p0); background: var(--p0d); }
+.ph1 .phase-badge { color: var(--p1); border-color: var(--p1); background: var(--p1d); }
+.ph2 .phase-badge { color: var(--p2); border-color: var(--p2); background: var(--p2d); }
+.ph3 .phase-badge { color: var(--p3); border-color: var(--p3); background: var(--p3d); }
+
+.phase-info { flex: 1; }
+.phase-title { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
+.phase-meta { font-size: 12px; color: var(--text3); margin-top: 3px; font-family: 'Fira Code', monospace; }
+
+/* ACCORDION */
+.acc {
+  margin-bottom: 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.acc:hover { border-color: var(--border2); }
+.ph0 .acc.open { border-color: rgba(249,115,22,0.35); }
+.ph1 .acc.open { border-color: rgba(56,189,248,0.35); }
+.ph2 .acc.open { border-color: rgba(52,211,153,0.35); }
+.ph3 .acc.open { border-color: rgba(167,139,250,0.35); }
+
+.acc-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 22px;
+  cursor: pointer;
+  user-select: none;
+  background: var(--surface);
+  transition: background 0.2s;
+}
+.acc-header:hover { background: var(--card); }
+.acc-icon { font-size: 18px; flex-shrink: 0; }
+.acc-title { flex: 1; font-size: 15px; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+.acc-time {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  color: var(--text3);
+  background: var(--card);
+  padding: 3px 10px;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+}
+.acc-chevron { font-size: 11px; color: var(--text3); transition: transform 0.3s; flex-shrink: 0; }
+.acc.open .acc-chevron { transform: rotate(90deg); }
+
+.acc-body {
+  display: none;
+  padding: 4px 22px 22px;
+  background: var(--surface);
+}
+.acc.open .acc-body { display: block; }
+
+/* TOPIC GRID */
+.tgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.tcard {
+  padding: 16px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  border-left: 3px solid;
+  background: var(--card);
+  transition: transform 0.15s;
+}
+.tcard:hover { transform: translateY(-1px); }
+
+.ph0 .tcard { border-left-color: var(--p0); background: linear-gradient(135deg, var(--p0d), var(--card)); }
+.ph1 .tcard { border-left-color: var(--p1); background: linear-gradient(135deg, var(--p1d), var(--card)); }
+.ph2 .tcard { border-left-color: var(--p2); background: linear-gradient(135deg, var(--p2d), var(--card)); }
+.ph3 .tcard { border-left-color: var(--p3); background: linear-gradient(135deg, var(--p3d), var(--card)); }
+
+.tcard h4 {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 12px;
+}
+.ph0 .tcard h4 { color: var(--p0); }
+.ph1 .tcard h4 { color: var(--p1); }
+.ph2 .tcard h4 { color: var(--p2); }
+.ph3 .tcard h4 { color: var(--p3); }
+
+.tcard ul { list-style: none; }
+.tcard ul li {
+  font-size: 12.5px;
+  color: var(--text2);
+  padding: 4px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  line-height: 1.5;
+}
+.tcard ul li:last-child { border: none; }
+.tcard ul li::before { content: '›'; flex-shrink: 0; margin-top: 1px; }
+.ph0 .tcard ul li::before { color: var(--p0); }
+.ph1 .tcard ul li::before { color: var(--p1); }
+.ph2 .tcard ul li::before { color: var(--p2); }
+.ph3 .tcard ul li::before { color: var(--p3); }
+
+/* RESOURCES */
+.resources {
+  margin-top: 14px;
+  padding: 12px 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+}
+.res-label {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 10px;
+}
+.res-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.res-tag {
+  font-family: 'Fira Code', monospace;
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  color: var(--text2);
+  background: var(--surface);
+}
+
+/* DIVIDER */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 48px 0;
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--text3);
+  text-transform: uppercase;
+}
+.divider::before, .divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* TIMELINE */
+.timeline {
+  margin-top: 64px;
+  padding: 36px;
+  background: #050810;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.tl-title {
+  font-family: 'Fira Code', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--p1);
+  margin-bottom: 28px;
+}
+.tl-row { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; }
+.tl-label { font-size: 12px; font-weight: 700; min-width: 72px; font-family: 'Fira Code', monospace; }
+.tl-track { flex: 1; background: var(--border); border-radius: 3px; height: 9px; overflow: hidden; }
+.tl-fill { height: 100%; border-radius: 3px; }
+.tl-dur { font-family: 'Fira Code', monospace; font-size: 11px; color: var(--text3); min-width: 88px; text-align: right; }
+.tl-note { margin-top: 22px; font-size: 12px; color: var(--text3); font-family: 'Fira Code', monospace; }
+
+/* PRO TIPS */
+.tips {
+  margin-top: 32px;
+  padding: 28px 32px;
+  border-left: 3px solid var(--p3);
+  background: var(--p3d);
+  border-radius: 0 6px 6px 0;
+}
+.tips-title {
+  font-family: 'Fira Code', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--p3);
+  margin-bottom: 16px;
+}
+.tips ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.tips ul li {
+  font-size: 13px;
+  color: var(--text2);
+  padding-left: 18px;
+  position: relative;
+  line-height: 1.6;
+}
+.tips ul li::before { content: '✦'; position: absolute; left: 0; color: var(--p3); font-size: 9px; top: 3px; }
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  margin-top: 72px;
+  font-size: 11px;
+  color: var(--text3);
+  font-family: 'Fira Code', monospace;
+  letter-spacing: 0.1em;
+}
+
+/* ANIMATIONS */
+@keyframes up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.phase { animation: up 0.5s ease both; }
+.phase:nth-child(1) { animation-delay: 0.1s; }
+.phase:nth-child(2) { animation-delay: 0.2s; }
+.phase:nth-child(3) { animation-delay: 0.3s; }
+.phase:nth-child(4) { animation-delay: 0.4s; }
+
+@media (max-width: 600px) {
+  .tgrid { grid-template-columns: 1fr; }
+  .phase-head { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .wrap { padding: 40px 16px 80px; }
+  .nav { gap: 6px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="eyebrow">Complete Learning Path</div>
+    <h1>
+      <span class="w1">ML · DL · AI</span>
+      <span class="w2">Roadmap</span>
+    </h1>
+    <p class="subtitle">From absolute zero to advanced practitioner — every topic, structured and detailed.</p>
+  </div>
+
+  <!-- NAV -->
+  <div class="nav">
+    <button class="nav-btn nb0" onclick="jump('ph0')">Phase 0 — Foundation</button>
+    <button class="nav-btn nb1" onclick="jump('ph1')">Phase 1 — Core ML</button>
+    <button class="nav-btn nb2" onclick="jump('ph2')">Phase 2 — Deep Learning</button>
+    <button class="nav-btn nb3" onclick="jump('ph3')">Phase 3 — Advanced AI</button>
+  </div>
+
+  <!-- ════════════ PHASE 0 ════════════ -->
+  <div class="phase ph0" id="ph0">
+    <div class="phase-head">
+      <span class="phase-badge">Phase 00</span>
+      <div class="phase-info">
+        <div class="phase-title">Math &amp; Programming Foundation</div>
+        <div class="phase-meta">// Duration: 6–10 weeks &nbsp;·&nbsp; Level: Beginner</div>
+      </div>
+    </div>
+
+    <div class="acc open">
+      <div class="acc-header" onclick="tog(this)">
+        <span class="acc-icon">🐍</span>
+        <span class="acc-title">Python Programming — Complete Guide</span>
+        <span class="acc-time">3–4 weeks</span>
+        <span class="acc-chevron">▶</span>
+      </div>
+      <div class="acc-body">
+        <div class="tgrid">
+          <div class="tcard">
+            <h4>Python Basics</h4>
+            <ul>
+              <li>Variables, data types (int, float, str, bool)</li>
+              <li>Input / Output and print formatting</li>
+              <li>Conditionals: if / elif / else</li>
+              <li>Loops: for, while, break, continue</li>
+              <li>List, Tuple, Set, Dictionary</li>
+              <li>String methods and slicing</li>
+              <li>List comprehensions</li>
+            </ul>
+          </div>
+          <div class="tcard">
+            <h4>Functions &amp; OOP</h4>
+            <ul>
+              <li>def functions, *args, **kwargs</li>
+              <li>Lambda functions</li>
+              <li>Map, Filter, Reduce</li>
+              <li>Classes and Objects</li>
+              <li>Inheritance, Encapsulation</li>
+              <li>Decorators and Generators</li>
+              <li>Exception Handling (try/except)</li>
+            </ul>
+          </div>
+          <div class="tcard">
+            <h4>NumPy (Essential)</h4>
+            <ul>
+              <li>ndarray creation and types</li>
+              <li>Indexing, slicing, reshaping</li>
+              <li>Broadcasting rules</li>
+              <li>Math operations: dot, sum, mean, std</li>
+              <li>Matrix operations</li>
+              <li>Random module</li>
+              <li>np.where, np.argmax, np.argsort</li>
+            </ul>
+          </div>
+          <div class="tcard">
+            <h4>Pandas &amp; Visualization</h4>
+            <ul>
+              <li>DataFrame and Series</li>
+              <li>Read CSV, Excel, JSON files</li>
+              <li>loc, iloc, boolean filtering</li>
+              <li>groupby, merge, pivot_table</li>
+              <li>Handling null / missing values</li>
+              <li>Matplotlib: line, bar, scatter plots</li>
+              <li>Seaborn: heatmaps, pairplots, violin</li>
+            </ul>
+          </div>
+        </div>
+        <div class="resources">
+          <div class="res-label">📚 Recommended Resources</div>
+          <div class="res-tags">
+            <span class="res-tag">CS50P — Harvard (FREE)</span>
+            <span class="res-tag">Kaggle Python Course (FREE)</span>
+            <span class="res-tag">Automate the Boring Stuff (Book)</span>
+            <span class="res-tag">NumPy Official Docs</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc">
+      <div class="acc-header" onclick="tog(this)">
+        <span class="acc-icon">📐</span>
+        <span class="acc-title">Linear Algebra for Machine Learning</span>
+        <span class="acc-time">2–3 weeks</span>
+        <span class="acc-chevron">▶</span>
+      </div>
+      <div class="acc-body">
+        <div class="tgrid">
+          <div class="tcard">
+            <h4>Vectors</h4>
+            <ul>
+              <li>Scalars vs Vectors</li>
+              <li>Vector addition and subtraction</li>
+              <li>Dot product and cross product</li>
+              <li>Vector norms — L1 and L2</li>
+              <li>Unit vectors and normalization</li>
+              <li>Cosine similarity</li>
+            </ul>
+          </div>
+          <div class="tcard">
+            <h4>Matrices</h4>
+            <ul>
+              <li>Matrix types and creation</li>
+              <li>Addition and subtraction</li>
+              <li>Matrix multiplication rules</li>
+              <li>Transpose of a matrix</li>
+              <li>Identity and Inverse matrix</li>
+              <li>Determinant calculation</li>
+            </ul>
+          </div>
+          <div class="tcard">
+            <h4>Advanced Topics</h4>
+            <ul>
+              <li>Eigenvalues and Eigenvectors</li>
+              <li>Singular Value Decomposition (SVD)</li>
+              <li>PCA — basis of dimensionality reduction</li>
+              <li>Linear transformations</li>
+              <li>Rank, span, null space</li>
+              <li>Orthogonality and projections</li>
+            </ul>
+          </div>
+        </div>
+        <div class="resources">
+          <div class="res-label">📚 Recommended Resources</div>
+          <div class="res-tags">
+            <span class="res-tag">3Blue1Brown: Essence of Linear Algebra (YouTube)</span>
+            <span class="res-tag">Khan Academy Linear Algebra</span>
+            <span class="res-tag">MIT 18.06 — Gilbert Strang (FREE)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc">
+      <div class="acc-header" onclick="tog(this)">
+        <span class="acc-icon">📊</span>
+        <span class="acc-title">Statistics &amp; Probability Theory</span>
+        <span class="acc-time">2–3 weeks</span>
+        <span class="acc-chevron">▶</span>
+      </div>
+      <div class="acc-body">
+        <div class="tgrid">
+          <div class="tcard">
+            <h4>Descriptive Statistics</h4>
+            <ul>
+              <li>Mean, Median, Mode</li>
+              <li>Variance and Standard Deviation</li>
+              <li>Skewness and Kurtosis</li>
+              <li>Percentiles and IQR</li>
+              <li>Covariance and Correlation</li>
+              <li>Outlier detection methods</li>
+            </ul>
+          </div>
+          <div class="tcard">
+            <h4>Probability Theory</h4>
+            <ul>
+              <li>Events and Sample Space</li>
+              <li>Conditional Probability</li>
+              <li>Bayes' Theorem — very important!</li>
+              <li>Random Variables (discrete / continuous)</li>
+              <li>Expected Value and Variance</li>
+              <li>Independence of events</li>
+            </ul>
+          </div>
+          <div class="tcard">
+            <h4>Probability Distributions</h4>
+            <ul>
+              <li>Normal / Gaussian Distribution</li>
+              <li>Binomial Distribution</li>
+              <li>Poisson Distribution</li>
+              <li>Bernoulli Distribution</li>
+              <li>Central Limit Theorem</li>
+              <li>PDF, CDF, and PMF concepts</li>
+            </ul>
+          </div>
+          <div class="tcard">
+            <h4>Inferential Statistics</h4>
+            <ul>
+              <li>Hypothesis Testing (H0 vs H1)</li>
+              <li>p-value and significance level</li>
+              <li>t-test and chi-square test</li>
+              <li>Confidence Intervals</li>
+              <li>Type I and Type II errors</li>
+              <li>A/B Testing fundamentals</li>
+            </ul>
+          </div>
+        </div>
+        <div class="resources">
+          <div class="res-label">📚 Recommended Resources</div>
+          <div class="res-tags">
+            <span class="res-tag">StatQuest (YouTube — Best!)</span>
+            <span class="res-tag">Khan Academy Statistics</span>
+            <span class="res-tag">Think Stats — FREE Book</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc">
+      <div class="acc-header" onclick="tog(this)">
+        <span class="acc-icon">∫</span>
+        <span class="acc-title">Calculus for Machine Learning</span>
+        <span class="acc-time">1–2 weeks</span>
+        <span class="acc-chevron">▶</span>
+      </div>
+      <div class="acc-body">
+        <div class="tgrid">
+          <div class="tcard">
+            <h4>Differentiation</h4>
+            <ul>
+              <li>Limits and continuity</li>
+              <li>Derivatives — power, product rules</li>
+              <li>Chain Rule — backbone of backprop</li>
+              <li>Partial Derivatives</li>
+              <li>Gradient Vector</li>
+              <li>Jacobian and Hessian (overview)</li>
+            </ul>
+          </div>
+          <div class="tcard">
+            <h4>Optimization Concepts</h4>
+            <ul>
+              <li>Minima and Maxima finding</li>
+              <li>Gradient Descent intuition</li>
+              <li>Learning rate concept</li>
+              <li>Convex vs Non-convex functions</li>
+              <li>Saddle points</li>
+              <li>Second derivative test</li>
+            </ul>
+          </div>
+        </div>
+        <div class="resources">
+          <div class="res-label">📚 Recommended Resources</div>
+          <div class="res-tags">
+            <span class="res-tag">3Blue1Brown: Calculus Series (YouTube)</span>
+            <span class="res-tag">Khan Academy Calculus</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider">↓ Phase 1 — Core Machine Learning ↓</div>
+
+  <!-- ════════════ PHASE 1 ════════════ -->
+  <div class="phase ph1" id="ph1">
+    <div class="phase-head">
+      <span class="phase-badge">Phase 01</span>
+      <div class="phase-info">
+        <div class="phase-title">Core Machine Learning</div>
+        <div class="phase-meta">// Duration: 8–12 weeks &nbsp;·&nbsp; Level: Intermediate</div>
+      </div>
+    </div>
+
+    <div class="acc">
+      <div class="acc-header" onclick="tog(this)">
+        <span class="acc-icon">📈</span>
+        <span class="acc-title">Supervised Learning — Regression</span>
+        <span class="acc-time">2 weeks</span>
+        <span class="acc-chevron">▶</span>
+      </div>
+      <div class="acc-body">
+        <div class="tgrid">
+          <div class="tcard">
+            <h4>Linear Regression</h4>
+            <ul>
+              <li>Simple and Multiple Linear Regression</li>
+              <li>Cost Function — MSE, MAE, RMSE</li>
+              <li>Gradient Descent from scratch</li>
+              <li>Normal Equation method</li>
+              <li>R² Score and Adjusted R²</li>
+              <li>Polynomial Regression</li>
+            </ul>
+          </div>
+          <div class="tcard">
+            <h4>Regularization</h4>
+            <ul>
+              <li>Ridge Regression — L2 penalty</li>
+              <li>Lasso Regression — L1 penalty</li>
+              <li>ElasticNet — combined approach</li>
+              <li>Why regularization prevents overfitting</li>
+              <li>Tuning the alpha hyperparameter</li>
+            </ul>
+          </div>
+          <div class="tcard">
+            <h4>Logistic Regression</h4>
+            <ul>
+              <li>Binary Classification setup</li>
+              <li>Sigmoid activation function</li>
+              <li>Binary Cross-Entropy Loss</li>
+              <li>Decision boundary concept</li>
+              <li>Multi-class — One-vs-Rest</li>
+              <li>Softmax regression</li>
+            </ul>
+          </div>
+        </div>
+        <div class="resources">
+          <div class="res-label">📚 Recommended Resources</div>
+          <div class="res-tags">
+            <span class="res-tag">Andrew Ng ML Course — Coursera</span>
+            <span class="res-tag">Hands-On ML Book (Géron)</span>
+            <span class="res-tag">StatQuest Regression Videos</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc">
+      <div class="acc-header" onclick="tog(this)">
+        <span class="acc-icon">🌲</span>
+        <span class="acc-title">Tree-Based Models &amp; Ensemble Methods</span>
+        <span class="acc-time">2 weeks</span>
+        <span class="acc-chevron">▶</span>
+      </div>
+      <div class="acc-body">
+        <div class="tgrid">
+          <div class="tcard">
+            <h4>Decision Trees</h4>
+            <ul>
+              <li>Entropy and Information Gain</li>
+              <li>Gini Impurity</li>
+              <li>Tree splitting criteria</li>
+              <li>Pre-pruning and Post-pruning</li>
+              <li>Max depth and min samples</li>
+              <li>Feature importance scores</li>
+            </ul>
+          </div>
+          <div class="tcard">
+            <h4>Bagging Methods</h4>
+            <ul>
+              <li>Bagging concept and theory</li>
+              <li>Random Forests algorithm</li>
+              <li>Extra Trees Classifier</li>
+              <li>Voting Classifiers</li>
+              <li>Out-of-bag (OOB) evaluation</li>
+            </ul>
+          </div>
+          <div class="tcard">
+            <h4>Boosting Methods</h4>
+            <ul>
+              <li>AdaBoost algorithm</li>
+              <li>Gradient Boosting Machine (GBM)</li>
+              <li>XGBoost — industry standard</li>
+              <li>LightGBM — fast and efficient</li>
+              <li>CatBoost — handles categoricals</li>
+              <li>Hyperparameter tuning for boosting</li>
+            </ul>
+          </div>
+        </div>
+        <div class="resources">
+          <div class="res-label">📚 Recommended Resources</div>
+          <div class="res-tags">
+            <span class="res-tag">XGBoost Official Documentation</span>
+            <span class="res-tag">StatQuest: Random Forests</span>
+            <span class="res-tag">Kaggle Intermediate ML Course</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc">
+      <div class="acc-header" onclick="tog(this)">
+        <span class="acc-icon">🎯</span>
+        <span class="acc-title">Other Supervised Learning Algorithms</span>
+        <span class="acc-time">1–2 weeks</span>
+        <span class="acc-chevron">▶</span>
+      </div>
+      <div class="acc-body">
+        <div class="tgrid">
+          <div class="tcard">
+            <h4>Support Vector Machines</h4>
+            <ul>
+              <li>Hyperplane and margin concept</li>
+              <li>Support vectors explained</li>
+              <li>Kernel trick — RBF, Polynomial, Linear</li>
+              <li>Soft margin — C parameter tuning</li>
+              <li>SVR for regression tasks</li>
+            </ul>
+          </div>
+          <div class="tcard">
+            <h4>KNN &amp; Naive Bayes</h4>
+            <ul>
+              <li>K-Nearest Neighbors algorithm</li>
+              <li>Distance metrics: Euclidean, Manhattan</li>
+              <li>Choosing the optimal K value</li>
+              <li>Naive Bayes theorem</li>
+              <li>Gaussian Naive Bayes</li>
+              <li>Text classification with Naive Bayes</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc">
+      <div class="acc-header" onclick="tog(this)">
+        <span class="acc-icon">🔍</span>
+        <span class="acc-title">Unsupervised Learning</span>
+        <span class="acc-time">2 weeks</span>
+        <span class="acc-chevron">▶</span>
+      </div>
+      <div class="acc-body">
+        <div class="tgrid">
+          <div class="tcard">
+            <h4>Clustering Algorithms</h4>
+            <ul>
+              <li>K-Means and the Elbow Method</li>
+              <li>K-Means++ initialization</li>
+              <li>DBSCAN — density-based clustering</li>
+              <li>Hierarchical / Agglomerative Clustering</li>
+              <li>Silhouette Score for evaluation</li>
+              <li>Gaussian Mixture Models (GMM)</li>
+            </ul>
+          </div>
+          <div class="tcard">
+            <h4>Dimensionality Reduction</h4>
+            <ul>
+              <li>PCA — step by step explained</li>
+              <li>Explained variance ratio</li>
+              <li>t-SNE for data visualization</li>
+              <li>UMAP — faster than t-SNE</li>
+              <li>Linear Discriminant Analysis (LDA)</li>
+              <li>Feature selection vs feature extraction</li>
+            </ul>
+          </div>
+          <div class="tcard">
+            <h4>Anomaly Detection</h4>
+            <ul>
+              <li>Isolation Forest</li>
+              <li>One-Class SVM</li>
+              <li>Statistical methods — Z-score, IQR</li>
+              <li>Autoencoder-based detection</li>
+            </ul>
+          </div>
+        </div>
+        <div class="resources">
+          <div class="res-label">📚 Recommended Resources</div>
+          <div class="res-tags">
+            <span class="res-tag">Scikit-learn Official Documentation</span>
+            <span class="res-tag">Kaggle: Unsupervised Learning Course</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc">
+      <div class="acc-header" onclick="tog(this)">
+        <span class="acc-icon">⚙️</span>
+        <span class="acc-title">ML Workflow, Preprocessing &amp; Evaluation</span>
+        <span class="acc-time">2 weeks</span>
+        <span class="acc-chevron">▶</span>
+      </div>
+      <div class="acc-body">
+        <div class="tgrid">
+          <div class="tcard">
+            <h4>Data Preprocessing</h4>
+            <ul>
+              <li>Handling missing values (imputation)</li>
+              <li>Label Encoding and One-Hot Encoding</li>
+              <li>Feature Scaling: MinMax, StandardScaler</li>
+              <li>Handling and removing outliers</li>
+              <li>Train / Validation / Test splits</li>
+              <li>Avoiding data leakage</li>
+            </ul>
+          </div>
+          <div class="tcard">
+            <h4>Feature Engineering</h4>
+            <ul>
+              <li>Creating meaningful new features</li>
+              <li>Polynomial feature expansion</li>
+              <li>Binning and Discretization</li>
+              <li>Feature selection — SelectKBest</li>
+              <li>Mutual information scores</li>
+              <li>Recursive Feature Elimination (RFE)</li>
+            </ul>
+          </div>
+          <div class="tcard">
+            <h4>Evaluation Metrics</h4>
+            <ul>
+              <li>Accuracy, Precision, Recall, F1-Score</li>
+              <li>ROC-AUC Curve</li>
+              <li>Confusion Matrix analysis</li>
+              <li>MAE, MSE, RMSE for regression</li>
+              <li>K-Fold Cross Validation</li>
+              <li>Stratified K-Fold</li>
+            </ul>
+          </div>
+          <div class="tcard">
+            <h4>Hyperparameter Tuning</h4>
+            <ul>
+              <li>GridSearchCV — exhaustive search</li>
+              <li>RandomizedSearchCV — faster search</li>
+              <li>Optuna — Bayesian Optimization</li>
+              <li>Bias-Variance Tradeoff</li>
+              <li>Overfitting vs Underfitting</li>
+              <li>Learning curve analysis</li>
+            </ul>
+          </div>
+        </div>
+        <div class="resources">
+          <div class="res-label">📚 Recommended Resources</div>
+          <div class="res-tags">
+            <span class="res-tag">Hands-On ML with Scikit-learn (Book)</span>
+            <span class="res-tag">Kaggle Competitions — Practice Daily!</span>
+            <span class="res-tag">Machine Learning Mastery Blog</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider">↓ Phase 2 — Deep Learning ↓</div>
+
+  <!-- ════════════ PHASE 2 ════════════ -->
+  <div class="phase ph2" id="ph2">
+    <div class="phase-head">
+      <span class="phase-badge">Phase 02</span>
+      <div class="phase-info">
+        <div class="phase-title">Deep Learning</div>
+        <div class="phase-meta">// Duration: 10–16 weeks &nbsp;·&nbsp; Level: Advanced</div>
+      </div>
+    </div>
+
+    <div class="acc">
+      <div class="acc-header" onclick="tog(this)">
+        <span class="acc-icon">🧠</span>
+        <span class="acc-title">Neural Network Fundamentals</span>
+        <span class="acc-time">3 weeks</span>
+        <span class="acc-chevron">▶</span>
+      </div>
+      <div class="acc-body">
+        <div class="tgrid">
+          <div class="tcard">
+            <h4>Architecture Basics</h4>
+            <ul>
+              <li>Perceptron and Multi-Layer Perceptron</li>
+              <li>Neurons, Weights, and Biases</li>
+              <li>Forward Propagation step by step</li>
+              <li>Activation Functions: ReLU, Sigmoid, Tanh, GELU</li>
+              <li>Universal Approximation Theorem</li>
+            </ul>
+          </div>
+          <div class="tcard">
+            <h4>Training Neural Networks</h4>
+            <ul>
+              <li>Loss Functions: MSE, Cross-Entropy</li>
+              <li>Backpropagation — math and code</li>
+              <li>Chain Rule applied to deep networks</li>
+              <li>Vanishing and Exploding Gradients</li>
+              <li>Gradient Clipping technique</li>
+            </ul>
+          </div>
+          <div class="tcard">
+            <h4>Optimizers</h4>
+            <ul>
+              <li>SGD and Mini-batch Gradient Descent</li>
+              <li>Momentum and Nesterov Momentum</li>
+              <li>RMSProp optimizer</li>
+              <li>Adam — most widely used optimizer</li>
+              <li>AdaGrad and AdamW</li>
+              <li>Learning Rate Schedulers</li>
+            </ul>
+          </div>
+          <div class="tcard">
+            <h4>Regularization Techniques</h4>
+            <ul>
+              <li>Dropout — train vs test behavior</li>
+              <li>Batch Normalization</li>
+              <li>Layer Normalization</li>
+              <li>Weight Decay — L2 penalty</li>
+              <li>Early Stopping</li>
+              <li>Data Augmentation strategies</li>
+            </ul>
+          </div>
+        </div>
+        <div class="resources">
+          <div class="res-label">📚 Recommended Resources</div>
+          <div class="res-tags">
+            <span class="res-tag">fast.ai Part 1 — FREE and Best!</span>
+            <span class="res-tag">deeplearning.ai Specialization</span>
+            <span class="res-tag">Neural Networks: Zero to Hero (Karpathy)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc">
+      <div class="acc-header" onclick="tog(this)">
+        <span class="acc-icon">🖼️</span>
+        <span class="acc-title">Computer Vision — Convolutional Neural Networks</span>
+        <span class="acc-time">3 weeks</span>
+        <span class="acc-chevron">▶</span>
+      </div>
+      <div class="acc-body">
+        <div class="tgrid">
+          <div class="tcard">
+            <h4>CNN Building Blocks</h4>
+            <ul>
+              <li>Convolution operation explained</li>
+              <li>Filters and Kernels</li>
+              <li>Stride and Padding</li>
+              <li>MaxPooling and AvgPooling</li>
+              <li>Flattening and Fully Connected layers</li>
+              <li>Receptive field concept</li>
+            </ul>
+          </div>
+          <div class="tcard">
+            <h4>Famous CNN Architectures</h4>
+            <ul>
+              <li>LeNet-5 and AlexNet</li>
+              <li>VGG16 and VGG19</li>
+              <li>ResNet — skip / residual connections</li>
+              <li>InceptionNet (GoogLeNet)</li>
+              <li>EfficientNet family</li>
+              <li>MobileNet — lightweight models</li>
+            </ul>
+          </div>
+          <div class="tcard">
+            <h4>Transfer Learning</h4>
+            <ul>
+              <li>Pretrained models on ImageNet</li>
+              <li>Feature extraction approach</li>
+              <li>Fine-tuning specific layers</li>
+              <li>Torchvision and Keras model hubs</li>
+              <li>Freezing and unfreezing layers</li>
+            </ul>
+          </div>
+          <div class="tcard">
+            <h4>Object Detection &amp; Segmentation</h4>
+            <ul>
+              <li>Object Detection with YOLO v8</li>
+              <li>R-CNN, Fast R-CNN, Faster R-CNN</li>
+              <li>Semantic Segmentation — U-Net</li>
+              <li>Instance Segmentation — Mask R-CNN</li>
+              <li>Bounding boxes, IoU, mAP metric</li>
+            </ul>
+          </div>
+        </div>
+        <div class="resources">
+          <div class="res-label">📚 Recommended Resources</div>
+          <div class="res-tags">
+            <span class="res-tag">CS231n Stanford (FREE)</span>
+            <span class="res-tag">PyTorch Vision Tutorials</span>
+            <span class="res-tag">Ultralytics YOLO Documentation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc">
+      <div class="acc-header" onclick="tog(this)">
+        <span class="acc-icon">💬</span>
+        <span class="acc-title">Natural Language Processing &amp; Sequence Models</span>
+        <span class="acc-time">3 weeks</span>
+        <span class="acc-chevron">▶</span>
+      </div>
+      <div class="acc-body">
+        <div class="tgrid">
+          <div class="tcard">
+            <h4>Text Preprocessing</h4>
+            <ul>
+              <li>Tokenization techniques</li>
+              <li>Stemming and Lemmatization</li>
+              <li>Stop words removal</li>
+              <li>TF-IDF and Bag of Words</li>
+              <li>Subword tokenization — BPE</li>
+            </ul>
+          </div>
+          <div class="tcard">
+            <h4>Word Embeddings</h4>
+            <ul>
+              <li>Word2Vec — CBOW and Skip-gram</li>
+              <li>GloVe global vector embeddings</li>
+              <li>FastText — character n-grams</li>
+              <li>Embedding layers in PyTorch</li>
+              <li>Semantic similarity and analogy</li>
+            </ul>
+          </div>
+          <div class="tcard">
+            <h4>Sequence Models — RNN, LSTM, GRU</h4>
+            <ul>
+              <li>RNN architecture and its limitations</li>
+              <li>Vanishing gradient in RNNs</li>
+              <li>LSTM — input, forget, output gates</li>
+              <li>GRU — simplified LSTM</li>
+              <li>Bidirectional RNN and LSTM</li>
+              <li>Sequence-to-Sequence models</li>
+            </ul>
+          </div>
+          <div class="tcard">
+            <h4>Attention &amp; Transformers</h4>
+            <ul>
+              <li>Attention mechanism origin</li>
+              <li>Self-Attention explained</li>
+              <li>Multi-Head Attention</li>
+              <li>Positional Encoding</li>
+              <li>Transformer Encoder and Decoder</li>
+              <li>BERT and GPT core architectures</li>
+            </ul>
+          </div>
+        </div>
+        <div class="resources">
+          <div class="res-label">📚 Recommended Resources</div>
+          <div class="res-tags">
+            <span class="res-tag">CS224N Stanford NLP (FREE)</span>
+            <span class="res-tag">"Attention Is All You Need" Paper</span>
+            <span class="res-tag">Hugging Face NLP Course (FREE)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc">
+      <div class="acc-header" onclick="tog(this)">
+        <span class="acc-icon">🎨</span>
+        <span class="acc-title">Generative Models</span>
+        <span class="acc-time">2 weeks</span>
+        <span class="acc-chevron">▶</span>
+      </div>
+      <div class="acc-body">
+        <div class="tgrid">
+          <div class="tcard">
+            <h4>Autoencoders</h4>
+            <ul>
+              <li>Encoder-Decoder architecture</li>
+              <li>Latent space concept</li>
+              <li>Denoising Autoencoders</li>
+              <li>Variational Autoencoders (VAE)</li>
+              <li>Reparameterization trick</li>
+              <li>KL divergence loss term</li>
+            </ul>
+          </div>
+          <div class="tcard">
+            <h4>GANs — Generative Adversarial Nets</h4>
+            <ul>
+              <li>Generator vs Discriminator game</li>
+              <li>GAN training loop</li>
+              <li>Mode collapse problem and fixes</li>
+              <li>DCGAN — Deep Convolutional GAN</li>
+              <li>Conditional GAN (cGAN)</li>
+              <li>StyleGAN and CycleGAN</li>
+            </ul>
+          </div>
+          <div class="tcard">
+            <h4>Diffusion Models</h4>
+            <ul>
+              <li>Forward diffusion — adding noise</li>
+              <li>Reverse diffusion — denoising</li>
+              <li>DDPM — Denoising Diffusion Probabilistic Models</li>
+              <li>U-Net as the backbone network</li>
+              <li>Stable Diffusion architecture overview</li>
+              <li>CLIP for text conditioning</li>
+            </ul>
+          </div>
+        </div>
+        <div class="resources">
+          <div class="res-label">📚 Recommended Resources</div>
+          <div class="res-tags">
+            <span class="res-tag">fast.ai Part 2</span>
+            <span class="res-tag">Hugging Face Diffusers Library</span>
+            <span class="res-tag">GAN Lab — Interactive Visual Tool</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc">
+      <div class="acc-header" onclick="tog(this)">
+        <span class="acc-icon">🔥</span>
+        <span class="acc-title">PyTorch — Complete Deep Learning Framework</span>
+        <span class="acc-time">2 weeks</span>
+        <span class="acc-chevron">▶</span>
+      </div>
+      <div class="acc-body">
+        <div class="tgrid">
+          <div class="tcard">
+            <h4>Core PyTorch</h4>
+            <ul>
+              <li>Tensors and basic operations</li>
+              <li>Autograd — automatic differentiation</li>
+              <li>nn.Module and nn.Linear</li>
+              <li>DataLoader and Dataset classes</li>
+              <li>Custom Dataset implementation</li>
+              <li>Full training loop from scratch</li>
+            </ul>
+          </div>
+          <div class="tcard">
+            <h4>Advanced PyTorch</h4>
+            <ul>
+              <li>GPU training with .to('cuda')</li>
+              <li>Mixed precision — torch.amp</li>
+              <li>Gradient accumulation technique</li>
+              <li>Model checkpointing and saving</li>
+              <li>torch.compile for speed boost</li>
+              <li>Distributed training — DDP basics</li>
+            </ul>
+          </div>
+          <div class="tcard">
+            <h4>Hugging Face Ecosystem</h4>
+            <ul>
+              <li>Transformers library overview</li>
+              <li>AutoModel and AutoTokenizer</li>
+              <li>Datasets library for data loading</li>
+              <li>Trainer API for easy training</li>
+              <li>Pipeline for quick inference</li>
+              <li>Model Hub — upload and share models</li>
+            </ul>
+          </div>
+        </div>
+        <div class="resources">
+          <div class="res-label">📚 Recommended Resources</div>
+          <div class="res-tags">
+            <span class="res-tag">PyTorch Official Tutorials</span>
+            <span class="res-tag">Hugging Face Course (FREE)</span>
+            <span class="res-tag">Zero to Mastery PyTorch</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider">↓ Phase 3 — Advanced AI ↓</div>
+
+  <!-- ════════════ PHASE 3 ════════════ -->
+  <div class="phase ph3" id="ph3">
+    <div class="phase-head">
+      <span class="phase-badge">Phase 03</span>
+      <div class="phase-info">
+        <div class="phase-title">Advanced AI — Frontier Topics</div>
+        <div class="phase-meta">// Duration: 12–20 weeks (ongoing) &nbsp;·&nbsp; Level: Expert</div>
+      </div>
+    </div>
+
+    <div class="acc">
+      <div class="acc-header" onclick="tog(this)">
+        <span class="acc-icon">🤖</span>
+        <span class="acc-title">Large Language Models (LLMs)</span>
+        <span class="acc-time">4 weeks</span>
+        <span class="acc-chevron">▶</span>
+      </div>
+      <div class="acc-body">
+        <div class="tgrid">
+          <div class="tcard">
+            <h4>LLM Architecture</h4>
+            <ul>
+              <li>GPT architecture deep dive</li>
+              <li>Tokenization — BPE, SentencePiece</li>
+              <li>Key-Value (KV) Cache</li>
+              <li>Flash Attention — memory efficient</li>
+              <li>Rotary Position Embeddings (RoPE)</li>
+              <li>Grouped Query Attention (GQA)</li>
+            </ul>
+          </div>
+          <div class="tcard">
+            <h4>Fine-Tuning LLMs</h4>
+            <ul>
+              <li>Full fine-tuning approach</li>
+              <li>LoRA — Low-Rank Adaptation</li>
+              <li>QLoRA — 4-bit quantized fine-tuning</li>
+              <li>PEFT library by Hugging Face</li>
+              <li>Instruction tuning with datasets</li>
+              <li>DPO — Direct Preference Optimization</li>
+            </ul>
+          </div>
+          <div class="tcard">
+            <h4>RAG Systems</h4>
+            <ul>
+              <li>Retrieval Augmented Generation</li>
+              <li>Vector databases: Chroma, Pinecone</li>
+              <li>Embeddings for semantic retrieval</li>
+              <li>LangChain framework</li>
+              <li>LlamaIndex for indexing</li>
+              <li>Document chunking strategies</li>
+            </ul>
+          </div>
+          <div class="tcard">
+            <h4>RLHF &amp; AI Alignment</h4>
+            <ul>
+              <li>Reinforcement Learning from Human Feedback</li>
+              <li>Reward model training</li>
+              <li>PPO applied to LLMs</li>
+              <li>Constitutional AI principles</li>
+              <li>AI safety and red teaming</li>
+              <li>Prompt injection attacks</li>
+            </ul>
+          </div>
+        </div>
+        <div class="resources">
+          <div class="res-label">📚 Recommended Resources</div>
+          <div class="res-tags">
+            <span class="res-tag">Andrej Karpathy: GPT from Scratch</span>
+            <span class="res-tag">LLM Course on GitHub</span>
+            <span class="res-tag">Hugging Face PEFT Documentation</span>
+            <span class="res-tag">LangChain Documentation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc">
+      <div class="acc-header" onclick="tog(this)">
+        <span class="acc-icon">🎮</span>
+        <span class="acc-title">Reinforcement Learning</span>
+        <span class="acc-time">3 weeks</span>
+        <span class="acc-chevron">▶</span>
+      </div>
+      <div class="acc-body">
+        <div class="tgrid">
+          <div class="tcard">
+            <h4>RL Foundations</h4>
+            <ul>
+              <li>Agent, Environment, State, Action, Reward</li>
+              <li>Reward signal and cumulative Return</li>
+              <li>Policy — mapping states to actions</li>
+              <li>Value Functions: V(s) and Q(s,a)</li>
+              <li>Markov Decision Process (MDP)</li>
+              <li>Bellman Equations</li>
+            </ul>
+          </div>
+          <div class="tcard">
+            <h4>Core RL Algorithms</h4>
+            <ul>
+              <li>Q-Learning — tabular method</li>
+              <li>Deep Q-Network (DQN)</li>
+              <li>Double DQN and Dueling DQN</li>
+              <li>REINFORCE — Policy Gradient</li>
+              <li>Actor-Critic methods: A2C, A3C</li>
+              <li>PPO — Proximal Policy Optimization</li>
+            </ul>
+          </div>
+          <div class="tcard">
+            <h4>RL Tools &amp; Environments</h4>
+            <ul>
+              <li>OpenAI Gymnasium</li>
+              <li>Stable Baselines3</li>
+              <li>RLlib framework</li>
+              <li>Training on Atari games and CartPole</li>
+              <li>Building custom environments</li>
+            </ul>
+          </div>
+        </div>
+        <div class="resources">
+          <div class="res-label">📚 Recommended Resources</div>
+          <div class="res-tags">
+            <span class="res-tag">Sutton &amp; Barto — FREE Textbook</span>
+            <span class="res-tag">Spinning Up in Deep RL (OpenAI)</span>
+            <span class="res-tag">David Silver RL Course (YouTube)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc">
+      <div class="acc-header" onclick="tog(this)">
+        <span class="acc-icon">🚀</span>
+        <span class="acc-title">MLOps — Production &amp; Deployment</span>
+        <span class="acc-time">3 weeks</span>
+        <span class="acc-chevron">▶</span>
+      </div>
+      <div class="acc-body">
+        <div class="tgrid">
+          <div class="tcard">
+            <h4>Model Serving</h4>
+            <ul>
+              <li>FastAPI for building ML REST APIs</li>
+              <li>TorchServe for PyTorch models</li>
+              <li>ONNX model export and runtime</li>
+              <li>Gradio and Streamlit for demos</li>
+              <li>Hugging Face Spaces for hosting</li>
+              <li>Latency and throughput optimization</li>
+            </ul>
+          </div>
+          <div class="tcard">
+            <h4>Infrastructure</h4>
+            <ul>
+              <li>Docker containerization for ML</li>
+              <li>Kubernetes — basics for scaling</li>
+              <li>CI/CD pipelines with GitHub Actions</li>
+              <li>AWS SageMaker and GCP Vertex AI</li>
+              <li>Serverless ML deployment</li>
+            </ul>
+          </div>
+          <div class="tcard">
+            <h4>Experiment Tracking &amp; Monitoring</h4>
+            <ul>
+              <li>Weights &amp; Biases (W&amp;B)</li>
+              <li>MLflow experiment tracking</li>
+              <li>DVC — Data Version Control</li>
+              <li>Model registry and versioning</li>
+              <li>A/B testing deployed models</li>
+              <li>Data drift detection and monitoring</li>
+            </ul>
+          </div>
+        </div>
+        <div class="resources">
+          <div class="res-label">📚 Recommended Resources</div>
+          <div class="res-tags">
+            <span class="res-tag">Full Stack Deep Learning</span>
+            <span class="res-tag">Made With ML (mlops.dev)</span>
+            <span class="res-tag">Weights &amp; Biases Documentation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc">
+      <div class="acc-header" onclick="tog(this)">
+        <span class="acc-icon">🔬</span>
+        <span class="acc-title">Reading Research Papers &amp; Choosing a Specialization</span>
+        <span class="acc-time">Ongoing</span>
+        <span class="acc-chevron">▶</span>
+      </div>
+      <div class="acc-body">
+        <div class="tgrid">
+          <div class="tcard">
+            <h4>Must-Read Papers</h4>
+            <ul>
+              <li>Attention Is All You Need (2017)</li>
+              <li>BERT: Pre-training Deep Bidirectional (2018)</li>
+              <li>GPT-3: Language Models are Few-Shot (2020)</li>
+              <li>Deep Residual Learning — ResNet (2015)</li>
+              <li>Generative Adversarial Nets — Goodfellow (2014)</li>
+              <li>Training LMs with RLHF — InstructGPT (2022)</li>
+              <li>LoRA: Low-Rank Adaptation (2021)</li>
+            </ul>
+          </div>
+          <div class="tcard">
+            <h4>Where to Find Papers</h4>
+            <ul>
+              <li>arXiv.org — cs.LG, cs.CL, cs.CV sections</li>
+              <li>Papers With Code — with implementations</li>
+              <li>Semantic Scholar</li>
+              <li>Google Scholar</li>
+              <li>Twitter / X — ML research community</li>
+              <li>The Batch — DeepLearning.AI newsletter</li>
+            </ul>
+          </div>
+          <div class="tcard">
+            <h4>Choose Your Specialization</h4>
+            <ul>
+              <li>🖼️ Computer Vision (CV)</li>
+              <li>💬 Natural Language Processing (NLP)</li>
+              <li>🎮 Reinforcement Learning (RL)</li>
+              <li>🎨 Generative AI — LLMs and Diffusion</li>
+              <li>🔬 AI Safety and Alignment Research</li>
+              <li>📦 ML Engineering and MLOps</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="timeline">
+    <div class="tl-title">// Estimated Study Timeline</div>
+    <div class="tl-row">
+      <span class="tl-label" style="color:var(--p0)">Phase 0</span>
+      <div class="tl-track"><div class="tl-fill" style="width:22%;background:var(--p0)"></div></div>
+      <span class="tl-dur">6–10 weeks</span>
+    </div>
+    <div class="tl-row">
+      <span class="tl-label" style="color:var(--p1)">Phase 1</span>
+      <div class="tl-track"><div class="tl-fill" style="width:44%;background:var(--p1)"></div></div>
+      <span class="tl-dur">8–12 weeks</span>
+    </div>
+    <div class="tl-row">
+      <span class="tl-label" style="color:var(--p2)">Phase 2</span>
+      <div class="tl-track"><div class="tl-fill" style="width:68%;background:var(--p2)"></div></div>
+      <span class="tl-dur">10–16 weeks</span>
+    </div>
+    <div class="tl-row">
+      <span class="tl-label" style="color:var(--p3)">Phase 3</span>
+      <div class="tl-track"><div class="tl-fill" style="width:100%;background:var(--p3)"></div></div>
+      <span class="tl-dur">12–20+ weeks</span>
+    </div>
+    <div class="tl-note">Total: 10–18 months &nbsp;·&nbsp; Recommended pace: 1–3 hours daily &nbsp;·&nbsp; Consistency beats intensity</div>
+  </div>
+
+  <!-- PRO TIPS -->
+  <div class="tips">
+    <div class="tips-title">// Pro Tips for Success</div>
+    <ul>
+      <li>Never skip Phase 0 — weak math and Python foundations will slow you down in every phase that follows.</li>
+      <li>Learn by building: after every topic, implement a small project from scratch without copy-pasting.</li>
+      <li>Use Kaggle as your training ground — start with beginner competitions and gradually move up.</li>
+      <li>Read at least one research paper per week starting from Phase 3. Begin with the classics.</li>
+      <li>Pick one deep specialization — Computer Vision, NLP, RL, or GenAI — and go deep rather than staying shallow across all.</li>
+      <li>Join communities: fast.ai forums, Hugging Face Discord, Reddit r/MachineLearning.</li>
+      <li>Use free GPU resources: Google Colab, Kaggle Notebooks, and Vast.ai to keep costs low.</li>
+    </ul>
+  </div>
+
+  <div class="footer">
+    ML · DL · AI Complete Roadmap &nbsp;|&nbsp; Build projects at every stage &nbsp;|&nbsp; Never stop learning
+  </div>
+
+</div>
+
+<script>
+function tog(header) {
+  header.parentElement.classList.toggle('open');
+}
+function jump(id) {
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+</script>
+</body>
+</html>
